@@ -43,7 +43,6 @@ export async function generatePersonalizedStory(
 const personalizedStoryPrompt = ai.definePrompt({
   name: 'personalizedStoryPrompt',
   input: { schema: PersonalizedStoryGenerationInputSchema },
-  output: { schema: PersonalizedStoryGenerationOutputSchema },
   prompt: `You are a highly creative storyteller. Your task is to write a short, engaging story, approximately 150-200 words long. The story MUST be inspired by the provided image, incorporate ALL the listed detected objects, and adhere to the specified genre.
 
 Genre: {{{genre}}}
@@ -65,7 +64,7 @@ const personalizedStoryGenerationFlow = ai.defineFlow(
     outputSchema: PersonalizedStoryGenerationOutputSchema,
   },
   async (input) => {
-    const { output } = await personalizedStoryPrompt(input);
-    return output!;
+    const response = await personalizedStoryPrompt(input);
+    return response.text;
   }
 );
